@@ -23,3 +23,7 @@ En esta seccion se encuentran los conceptos centrales de la herramienta de block
 > Un canal es un overlay de blockchain que existe entre actores permitiendo aislamiento y confidencialidad ante el resto de actores de la red. Un ledger especifico al canal es compartido entre los **peers** del canal y todos los actores que transaccionan deben estar autenticados ante el canal para interactuar con el ledger.
 ### Peer
 > Entidad de red que mantiene una copia del ledger y ejecuta chaincode (usualmente en contenedores) sobre los datos del ledger. Notese que cada peer debe tener manera de autenticación ante el canal. La autenticación y privacidad será discutida más adelante.
+### Políticas
+> Una politica es, a groso modo, un set de reglas que definen la estructura de como las decisiones son tomadas y como los resultados son satisfechos. De ese modo, las politicas usualmente definen un **quien** y un **que** con respecto a algun acceso o derechos sobre algún asset. Estas politicas son muy similares a las que se usan en el mundo real sobre las propiedades y bienes que tenemos.  
+El uso de politicas es una de las cosas que separa a Fabric de otro tipo de blockchains tales como Ethereum o Bitcoin, donde cualquier nodo de la red, sin importar identidad o pertenencia, puede verificar, usar y transaccionar sobre la red.  
+El como implementar y escribir politicas se sale del alcance de este documento, para mayor información se puede consultar la documentacion sobre las politicas [aquí](https://hyperledger-fabric.readthedocs.io/en/latest/policies/policies.html)
