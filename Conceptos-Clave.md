@@ -1,0 +1,1 @@
+En esta sección, se explican varios conceptos que valen la pena ser resaltados y serán utilizados a lo largo del proyecto.
