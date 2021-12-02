@@ -27,4 +27,9 @@ Dado que Fabric es basado en redes con permisos, todo participante necesita una 
 3. Agregar el MSP al canal.
 4. Asegurarse de que el MSP esté incluido en las politicas de la red. 
 
-Pese al nombre, un MSP no provee nada. 
+Pese al nombre, un MSP no provee nada. La implementación de un MSP es un set de carpetas que son añadidas a la configuración de la red y es usado para definir una organización tanto internamente (se define quienes administran la organización) como externamente (se permite que otras organizaciónes verifiquen que el miembro tiene autoridad para hacer lo que intenta). Mientras el CA genera certificados, el MSP contiene la lista de las identidades permitidas.  
+Un MSP va mas allá de solo listar quien tiene acceso. Es tambien trabajo del MSP convertir identidades en roles al identificar privililegios que tiene el actor en el nodo o canal. Notese que, si se usa Fabric CA, un rol de admin, peer, cliente, ordenador o miembro debe ser asociado al usuario. Adicional a esto, el MSP puede permitir la identificacion de una lista de identidades que pueden ser revocadas.  
+Existen dos dominios que puede tener un MSP dentro de una red.
+* Localmente en el nodo de un actor (MSP local)
+* En la configuración de un canal (MSP de canal)
+La diferencia clave no esta en el funcionamiento sino en el scope que tienen.
