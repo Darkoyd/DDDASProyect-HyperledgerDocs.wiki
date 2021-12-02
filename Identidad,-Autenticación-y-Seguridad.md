@@ -44,3 +44,6 @@ En cuanto a los archivos del MSP, los **MSPs locales son solo definidos en el si
 
   
 Más información sobre los MSPs, su estructura y configuración de roles se sale del alcance y puede ser encontrado en este [link](https://hyperledger-fabric.readthedocs.io/en/latest/membership/membership.html)
+
+## TLS
+Fabric soporta comunicación segura entre nodos utilizando TLS. Dicha comunicación puede ser unilateral o bilateral. La configuración de TLS se debe configurar por nodo y se cubrirá la configuración y despliegue de manera más completa más adelante. Mas información puede sern encontrada [acá](https://hyperledger-fabric.readthedocs.io/en/latest/enable_tls.html).
