@@ -13,7 +13,7 @@ La guia se divide en 5 secciones:
 4. Usar los CAs para crear identidades y MSPs
 5. Desplegar peers y nodos ordenadores.
 
-## 1. Decidir en la configuración de la red
+## 1. Decidir la configuración de la red
 La estructura general de la red va a estar dictada demasiado por el caso de uso que sirve. Aca se plantean varias consideraciones de diseño pensadas en el proyecto DDDAS.
 * **Configuración de CAs**  
   
@@ -35,5 +35,18 @@ El primer componente que debe ser desplegado en la red de Fabric es un CA. Eso e
 La guia completa de despliegue de los CAs, links de descarga de los binarios y paso a paso de la configuración se encuentran en este [link](https://hyperledger-fabric-ca.readthedocs.io/en/latest/deployguide/cadeploy.html)
 ## 4. Usar los CAs para crear identidades y MSPs
 Despues de creados los CAs, se pueden usar para crear los certificados para las identidades y componentes relacionados a la organización, la cual es representada por un MSP. Para cada organización se requiere al menos:
-
+* Registrar e inscribir a un administrador y crear un MSP
+> Despues de crear el CA que será asociado con la organización, este se puede utilizar para registrar un usuario e inscribir una identidad de administración. Una vez registrada la identidad, esta puede ser inscrita usando un usuario y contraseña definidos por el administrador. El CA entonces genera dos certificados para esta identidad, uno publico, conocido por todos los miembros de la red y uno privado almacenado en la carpeta `keystore` utilizado para firmar acciones que realiza esta identidad. El CA ademas generará un ser de carpetas llamadas MSP conteniendo el certificado publico de ese CA y emitiendo el certificado y la raiz de confianza de ese CA. Este MSP se puede ver como la definicion de la organización asociada a esa identidad. En los casos en los que el admin de la organización sea tambien el admin del nodo (lo cual es muy usual), **se debe crear la identidad de administrador de la organización antes de crear el MSP local del nodo ya que el certificado del del administrador del nodo debe ser usado para crear el MSP local**
+* Registrar e inscribir identidades del nodo.
+> Al igual que el administrador, se tienen que inscribir el resto de las identidades, de ser necesario.
+  
+El flujo de autenticación, instrucciones puntuales de creacion de usuarios y administradores puede ser encontrada en el siguiente [link](https://hyperledger-fabric-ca.readthedocs.io/en/latest/deployguide/use_CA.html)
 ## 5. Desplegar peers y nodos ordenadores.
+Una vez se tienen todos los certificados y MSPs necesarios, se esta casi listo para desplegar nodos.  
+Existen 3 maneras principales para modificar la configuración:
+* Editar el archivo YAML adjunto a los binarios de los nodos
+> Esta primera opción tiene la ventaja de que los cambios persisten a la hora de montar y desmontar el nodo y la desventaja de que se tiene que reescribir todo el archivo cada vez que se decida actualizar los binarios.
+* Usar variables de entorno a la hora del despliegue
+* Especificar los comandos con banderas en el CLI
+  
+Para las pautas especificas de creación, configuración y despliegue de los nodos en un entorno productivo, refierase a este [link](https://hyperledger-fabric.readthedocs.io/en/latest/deployment_guide_overview.html#creating-a-peer)
