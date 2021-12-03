@@ -49,4 +49,18 @@ Existen 3 maneras principales para modificar la configuración:
 * Usar variables de entorno a la hora del despliegue
 * Especificar los comandos con banderas en el CLI
   
-Para las pautas especificas de creación, configuración y despliegue de los nodos en un entorno productivo, refierase a este [link](https://hyperledger-fabric.readthedocs.io/en/latest/deployment_guide_overview.html#creating-a-peer)
+Para las pautas especificas de creación, configuración y despliegue de los nodos en un entorno productivo, refierase a este [link](https://hyperledger-fabric.readthedocs.io/en/latest/deployment_guide_overview.html#creating-a-peer)  
+  
+  
+***
+## Despliegue enfocado a DDDAS
+Para el proyecto se discutieron varios estilos de arquitectura posibles llegando a dos casos posibles descritos a continuación.  
+* Caso 1  
+En este primer caso se asume que todos los robots de la flota utilizan solo un proxy y escriben todos los datos a un solo sitio. Siendo este el caso, se requere entonces despliegue de un solo peer para los robots, un peer para la estación y un servicio ordenador.
+![Diagrama Caso 1](https://i.postimg.cc/QddLf5z7/Arquitectura-DDDAS-Caso-1-drawio.png)
+* Caso 2  
+En este segundo caso se asume que cada robot dispone de su propio proxy. En este caso se requiere entonces un peer por robot, todos conectados al mismo canal con la estación.
+![Diagrama Caso 2](https://i.postimg.cc/FsZ5bGTm/Arquitectura-DDDAS-Caso-2-drawio.png)  
+
+En ambos casos, las credenciales y certificados se mantienen constantes ya que se puede modelar el cluster de robots como una organización, usando asi la misma cantidad de CAs en ambos casos. En el caso 1, el peer del cluster tendria más carga al tener que recopilar y ordenar toda la información proviniente del cluster entero. En el caso 2, por contraparte, es el caso extremo en el que se sobrecarga considerablemente más la red y alocando mas recursos en tener una mayor disponibilidad y menor carga a cada peer.  
+Es posible (y hasta recomendable) encontrar un punto medio donde no se gaste tantos recursos en reservar una maquina para cada robot y se pueda mantener una alta disponibilidad de los datos al no estar bloqueando las transacciones mediante esperar a que cada robot responda.
