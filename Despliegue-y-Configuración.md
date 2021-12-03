@@ -56,7 +56,7 @@ Para las pautas especificas de creación, configuración y despliegue de los nod
 ## Despliegue enfocado a DDDAS
 Para el proyecto se discutieron varios estilos de arquitectura posibles llegando a dos casos posibles descritos a continuación.  
 * Caso 1  
-En este primer caso se asume que todos los robots de la flota utilizan solo un proxy y escriben todos los datos a un solo sitio. Siendo este el caso, se requere entonces despliegue de un solo peer para los robots, un peer para la estación y un servicio ordenador.
+En este primer caso se asume que todos los robots de la flota utilizan solo un proxy y escriben todos los datos a un solo sitio. Siendo este el caso, se requere entonces despliegue de un solo peer para los robots, un peer para la estación y un servicio ordenador.  
 ![Diagrama Caso 1](https://i.postimg.cc/QddLf5z7/Arquitectura-DDDAS-Caso-1-drawio.png)
 * Caso 2  
 En este segundo caso se asume que cada robot dispone de su propio proxy. En este caso se requiere entonces un peer por robot, todos conectados al mismo canal con la estación.
