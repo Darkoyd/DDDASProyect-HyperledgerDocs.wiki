@@ -74,12 +74,19 @@ Para las pruebas que se realizaron se utilizó:
 * Archivo de ejecición de pruebas
 
 
-# Paso 1
+### Paso 1
 Desplegar la red de prueba. Estos pasos están descritos en detalle en el tutorial de despliegue de la red de prueba encontrado a [continuación](https://hyperledger-fabric.readthedocs.io/en/latest/test_network.html).
 Una vez desplegada la red, es necesario crear un canal y desplegar el chaincode de prueba titulado `asset-transfer-basic`. Este chaincode está escrito en Go, Java y JavaScript. Las pruebas dan resultados bastante similares con diferentes chaincodes. Despues de desplegar el chaincode, se requere configurar las variables de entorno. Este proceso es tambien descrito en el tutorial mencionado previamente.  
 
-# Paso 2
+### Paso 2
 Es necesario generar el archivo de ejecución de pruebas. Este archivo es bastante sencillo ya que solo contiene comandos ejecutables para la red. En el reposirotio se encuentra un script en JavaScript el cual puede generar el archivo con el numero de transacciones que se desee por parametro. Para correr el script se utiliza el comando `node generateTestFile.js x` donde x es el numero de transacciones que se necesite probar.  
 Una vez generado el archivo es necesario convertirlo en un ejecutable con el comando `chmod` de la siguiente manera:  
 `chmod +x testfile.sh`  
 Una vez realizado esto, el archivo es ejecutable por medio del comando `./testfile.sh`
+
+### Paso 3
+En una nueva ventana en la maquina virtual se puede correr algun comando de visualización de recursos de la maquina a escogencia personal. Entre los mas utilizados y recomendados para este caso son:
+* `top i`
+* `mpstat` (requiere instalación) (`mpstat` da solo un snapshot de los recursos, para un stream mas continuo de datos de puede usar `mpstat x y` donde `x` es el intervalo en segundos y `y` el numero de snapshots que se requiere)
+* `nmon` (requiere instalación)
+Una vez se tiene el sistema de monitoreo, ya es necesario solo correr el archivo de pruebas el cual crea assets en el ledger en paralelo.
