@@ -88,5 +88,6 @@ Una vez realizado esto, el archivo es ejecutable por medio del comando `./testfi
 En una nueva ventana en la maquina virtual se puede correr algun comando de visualización de recursos de la maquina a escogencia personal. Entre los mas utilizados y recomendados para este caso son:
 * `top i`
 * `mpstat` (requiere instalación) (`mpstat` da solo un snapshot de los recursos, para un stream mas continuo de datos de puede usar `mpstat x y` donde `x` es el intervalo en segundos y `y` el numero de snapshots que se requiere)
-* `nmon` (requiere instalación)
+* `nmon` (requiere instalación)  
+
 Una vez se tiene el sistema de monitoreo, ya es necesario solo correr el archivo de pruebas el cual crea assets en el ledger en paralelo.
