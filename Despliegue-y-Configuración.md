@@ -64,3 +64,22 @@ En este segundo caso se asume que cada robot dispone de su propio proxy. En este
 
 En ambos casos, las credenciales y certificados se mantienen constantes ya que se puede modelar el cluster de robots como una organización, usando asi la misma cantidad de CAs en ambos casos. En el caso 1, el peer del cluster tendria más carga al tener que recopilar y ordenar toda la información proviniente del cluster entero. En el caso 2, por contraparte, es el caso extremo en el que se sobrecarga considerablemente más la red y alocando mas recursos en tener una mayor disponibilidad y menor carga a cada peer.  
 Es posible (y hasta recomendable) encontrar un punto medio donde no se gaste tantos recursos en reservar una maquina para cada robot y se pueda mantener una alta disponibilidad de los datos al no estar bloqueando las transacciones mediante esperar a que cada robot responda.
+
+## Pruebas
+
+Para las pruebas que se realizaron se utilizó:
+
+* El proyecto test-network de Hyperledger Fabric, este se encuentra en repositorio de tutoriales de Fabric
+* Comandos nativos de Linux
+* Archivo de ejecición de pruebas
+
+
+# Paso 1
+Desplegar la red de prueba. Estos pasos están descritos en detalle en el tutorial de despliegue de la red de prueba encontrado a [continuación](https://hyperledger-fabric.readthedocs.io/en/latest/test_network.html).
+Una vez desplegada la red, es necesario crear un canal y desplegar el chaincode de prueba titulado `asset-transfer-basic`. Este chaincode está escrito en Go, Java y JavaScript. Las pruebas dan resultados bastante similares con diferentes chaincodes. Despues de desplegar el chaincode, se requere configurar las variables de entorno. Este proceso es tambien descrito en el tutorial mencionado previamente.  
+
+# Paso 2
+Es necesario generar el archivo de ejecución de pruebas. Este archivo es bastante sencillo ya que solo contiene comandos ejecutables para la red. En el reposirotio se encuentra un script en JavaScript el cual puede generar el archivo con el numero de transacciones que se desee por parametro. Para correr el script se utiliza el comando `node generateTestFile.js x` donde x es el numero de transacciones que se necesite probar.  
+Una vez generado el archivo es necesario convertirlo en un ejecutable con el comando `chmod` de la siguiente manera:  
+`chmod +x testfile.sh`  
+Una vez realizado esto, el archivo es ejecutable por medio del comando `./testfile.sh`
